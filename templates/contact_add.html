@@ -1,0 +1,34 @@
+{% extends 'base/base.html' %}
+{% block base %}
+    <!-- Asosiy qism -->
+    <div class="content">
+        <h1>Yangi kontakt qo'shish</h1>
+
+        <!-- Xabarlar -->
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+
+        <div class="box" style="max-width: 600px;">
+            <form method="post" action="{% url 'contact_add' %}">
+                {% csrf_token %}
+                <label for="full_name">F.I.O</label>
+                <input type="text" id="full_name" name="full_name" placeholder="Masalan: Ali Valiyev" required>
+
+                <label for="phone">Telefon</label>
+                <input type="text" id="phone" name="phone" placeholder="+998 90 123 45 67" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="ali@gmail.com">
+
+                <label for="address">Manzil</label>
+                <input type="text" id="address" name="address" placeholder="Toshkent">
+
+                <p style="margin-top: 24px;">
+                    <button type="submit" class="btn btn-green">Saqlash</button>
+                    <a href="{% url 'contacts' %}" class="btn btn-gray">Bekor qilish</a>
+                </p>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base/base.html' %}
+{% block base %}
+    <!-- Asosiy qism -->
+    <div class="content">
+        <div class="top">
+            <h1>Kontaktlar <span style="color: #999; font-size: 18px;">({{ contacts|length }} ta)</span></h1>
+            <a href="{% url 'contact_add' %}" class="btn btn-green">+ Yangi kontakt</a>
+        </div>
+
+        <!-- Xabarlar -->
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+
+        <!-- Qidiruv (GET) -->
+        <div class="box">
+            <form method="get" action="{% url 'contacts' %}" class="filters">
+                <div>
+                    <input type="text" name="qidirish" value="{{ qidirish|default:'' }}" placeholder="Ism yoki telefon raqam bo'yicha qidirish...">
+                </div>
+                <div style="flex: 0;">
+                    <button type="submit" class="btn btn-primary">Qidirish</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Kontaktlar jadvali -->
+        <div class="box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>F.I.O</th>
+                        <th>Telefon</th>
+                        <th>Email</th>
+                        <th>Manzil</th>
+                        <th>Amallar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contact in contacts %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td><b>{{ contact.full_name }}</b></td>
+                            <td>{{ contact.phone }}</td>
+                            <td>{{ contact.email|default:"—" }}</td>
+                            <td>{{ contact.address|default:"—" }}</td>
+                            <td class="actions">
+                                <a href="{% url 'contact_edit' contact.id %}" class="btn btn-sm btn-primary">Tahrirlash</a>
+                                <form action="{% url 'contact_delete' contact.id %}" method="post" style="display:inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-red">O'chirish</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #777;">Hozircha kontaktlar yo'q.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

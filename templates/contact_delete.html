@@ -1,0 +1,14 @@
+{% extends 'base/base.html' %}
+{% block base %}
+    <!-- Asosiy qism -->
+    <div class="content">
+        <h1>Kontaktni o'chirish</h1>
+
+        <div class="box" style="max-width: 520px;">
+            <form method="post" action="{% url 'contact_delete' contact.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-red">O'chirish</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}
